@@ -229,6 +229,36 @@ Desde nuestro ordenador nos conectaremos al Bastion Host mediante SSH y, posteri
 Para proteger el acceso, el grupo de seguridad del Bastion Host permitirá conexiones SSH por el puerto 22 únicamente desde nuestra dirección IP pública.
 
 De esta forma, podremos administrar las instancias privadas sin necesidad de asignarles direcciones IP públicas.
+### 3.5. Application Load Balancer (ALB)
+
+El Application Load Balancer es un servicio de AWS que permite distribuir las peticiones de los usuarios entre diferentes servidores de aplicación.
+
+En este proyecto se utilizará para recibir las conexiones HTTP de los usuarios y repartirlas entre las instancias EC2 que ejecutan Odoo 19.
+
+Se configurará como internet-facing, ubicado en las dos subredes públicas de la VPC (`odoo-public-a` y `odoo-public-b`), con el grupo de seguridad `SG-ALB` y un listener HTTP en el puerto 80.
+
+Los usuarios accederán a Odoo mediante el nombre DNS público del balanceador, evitando conectarse directamente a las instancias EC2.
+
+### 3.6. Target Group y Health Checks
+
+El Target Group es el grupo que contiene los servidores de destino a los que el Application Load Balancer puede enviar las peticiones.
+
+En esta actividad se utilizará un Target Group de tipo instancia, con protocolo HTTP y puerto 80, asociado a las instancias EC2 que ejecutan Odoo.
+
+Además, se configurará un Health Check para comprobar periódicamente que las instancias responden correctamente.
+
+La configuración será:
+
+| Parámetro | Valor |
+|---|---|
+| Protocol | HTTP |
+| Port | Traffic port |
+| Path | /web/login |
+| Success codes | 200-399 |
+
+Si una instancia deja de superar las comprobaciones de salud, el balanceador deja de enviarle nuevas peticiones mientras permanezca en estado `Unhealthy`.
+
+De esta forma, el ALB distribuye el tráfico entre las instancias que están funcionando correctamente y contribuye a mantener la disponibilidad de Odoo.
 
 ## 4. Diseño de la infraestructura
 
