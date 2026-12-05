@@ -300,6 +300,44 @@ Se configurarán las comprobaciones de salud de tipo ELB y una política de esca
 
 El ASG permite sustituir instancias que dejan de funcionar correctamente y aumentar o reducir el número de servidores según las necesidades de la aplicación.
 
+### 3.11. Amazon EFS (Elastic File System)
+
+Amazon EFS es un servicio de almacenamiento de archivos compartido que permite que varias instancias EC2 accedan al mismo sistema de ficheros.
+
+En este proyecto se utilizará para almacenar los archivos adjuntos y las sesiones de Odoo, evitando que cada instancia tenga que guardar estos datos de forma independiente.
+
+Se creará un sistema de archivos EFS dentro de la VPC, con un punto de montaje en cada una de las dos subredes privadas de aplicación.
+
+Se utilizará el grupo de seguridad `SG-EFS`, que permitirá conexiones NFS por el puerto 2049 únicamente desde el grupo de seguridad `SG-EC2`.
+
+El sistema de archivos se montará en las instancias como `/var/lib/odoo` dentro del contenedor.
+
+De esta forma, todas las instancias del Auto Scaling Group podrán acceder a los mismos archivos, manteniendo la persistencia cuando se sustituyan o añadan servidores.
+
+### 3.12. Amazon RDS for PostgreSQL (Multi-AZ)
+
+Amazon RDS es un servicio gestionado de bases de datos relacionales que permite crear, administrar y mantener bases de datos sin tener que gestionar directamente toda la infraestructura del servidor.
+
+En esta actividad se utilizará PostgreSQL para almacenar la información de Odoo, como usuarios, clientes, productos, pedidos y facturas.
+
+La base de datos se desplegará en las subredes privadas de datos mediante un DB Subnet Group y no tendrá acceso público.
+
+Se utilizará el grupo de seguridad `SG-Postgres`, que permitirá conexiones por el puerto 5432 únicamente desde las instancias de aplicación mediante el grupo `SG-EC2`.
+
+**Configuración Multi-AZ:**
+
+La base de datos contará con una instancia principal en una zona de disponibilidad y una instancia standby en otra zona diferente.
+
+Amazon RDS mantiene la replicación síncrona entre ambas instancias. Si se produce un fallo en la principal, AWS puede realizar automáticamente un proceso de failover y promocionar la instancia standby.
+
+La instancia standby no se utiliza para repartir las consultas de lectura, sino para proporcionar alta disponibilidad.
+
+**Diferencia entre EFS y RDS:**
+
+Amazon EFS almacena los archivos y documentos de Odoo, mientras que Amazon RDS PostgreSQL almacena la información estructurada de la aplicación.
+
+Ambos servicios son necesarios para garantizar que los datos no dependan del disco local o del contenedor de una única instancia EC2.
+
 ## 4. Diseño de la infraestructura
 
 ### 4.1. Diagrama de arquitectura
