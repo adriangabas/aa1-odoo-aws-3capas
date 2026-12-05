@@ -260,6 +260,46 @@ Si una instancia deja de superar las comprobaciones de salud, el balanceador dej
 
 De esta forma, el ALB distribuye el tráfico entre las instancias que están funcionando correctamente y contribuye a mantener la disponibilidad de Odoo.
 
+### 3.7. Amazon EC2
+
+Amazon EC2 es un servicio de AWS que permite crear y utilizar servidores virtuales en la nube.
+
+En este proyecto se utilizarán instancias EC2 para ejecutar Odoo 19. Estas instancias utilizarán Ubuntu Server 24.04 LTS, Docker y el grupo de seguridad `SG-EC2`.
+
+Se ubicarán en las subredes privadas de aplicación de las dos zonas de disponibilidad y no tendrán direcciones IP públicas.
+
+El enunciado propone utilizar instancias de tipo `t3.small` o `t3.medium`.
+
+### 3.8. Docker
+
+Docker es una plataforma que permite ejecutar aplicaciones dentro de contenedores, incluyendo sus dependencias y configuración necesaria.
+
+En esta actividad se utilizará para ejecutar Odoo 19 mediante la imagen oficial `odoo:19.0` en las instancias EC2.
+
+El uso de Docker permite mantener una configuración homogénea entre los diferentes servidores y facilita la instalación y sustitución de las instancias.
+
+Los datos persistentes de Odoo no dependerán únicamente del contenedor, ya que se utilizarán Amazon EFS y Amazon RDS para almacenar los archivos y la información de la aplicación.
+
+### 3.9. Launch Template
+
+El Launch Template o plantilla de lanzamiento contiene la configuración necesaria para crear nuevas instancias EC2.
+
+En este proyecto incluirá la imagen Ubuntu Server 24.04 LTS, el tipo de instancia, el grupo de seguridad `SG-EC2` y el script de inicialización mediante User Data.
+
+Se utilizará el script `odoo_ec2_02_y_siguientes.sh`, proporcionado por el profesor, para configurar las nuevas instancias que cree el Auto Scaling Group.
+
+### 3.10. Auto Scaling Group (ASG)
+
+El Auto Scaling Group es un servicio de AWS que permite gestionar automáticamente el número de instancias EC2 que necesita una aplicación.
+
+En esta actividad se configurará para mantener dos instancias Odoo como capacidad deseada, con un mínimo de dos y un máximo de cuatro.
+
+Las instancias se distribuirán entre las dos subredes privadas de aplicación y se asociarán al Target Group del Application Load Balancer.
+
+Se configurarán las comprobaciones de salud de tipo ELB y una política de escalado basada en seguimiento de objetivo (Target Tracking), utilizando como referencia una utilización media de CPU del 50 %.
+
+El ASG permite sustituir instancias que dejan de funcionar correctamente y aumentar o reducir el número de servidores según las necesidades de la aplicación.
+
 ## 4. Diseño de la infraestructura
 
 ### 4.1. Diagrama de arquitectura
