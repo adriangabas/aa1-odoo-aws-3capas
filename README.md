@@ -483,7 +483,31 @@ Pendiente de desarrollar.
 
 ### 4.5. Persistencia de datos: Amazon EFS y Amazon RDS
 
-Pendiente de desarrollar.
+En esta arquitectura es fundamental separar los datos de las instancias EC2 que ejecutan Odoo. No sería adecuado almacenar toda la información únicamente dentro de los contenedores Docker o en los discos locales de los servidores.
+
+Las instancias están gestionadas mediante un Auto Scaling Group, por lo que pueden eliminarse, sustituirse o crearse nuevas instancias automáticamente. Si los datos dependieran del almacenamiento local de una instancia, podrían perderse al sustituirla y no estarían disponibles automáticamente en los demás servidores.
+
+Para evitar este problema se utilizarán dos servicios de almacenamiento independientes:
+
+**Amazon EFS:**
+
+Se utilizará para almacenar los archivos adjuntos y las sesiones de Odoo. Al ser un sistema de archivos compartido, todas las instancias EC2 podrán acceder a los mismos archivos.
+
+De esta forma, si una instancia deja de funcionar o es sustituida por el Auto Scaling Group, los archivos seguirán disponibles en EFS para las demás instancias y para las nuevas que se creen.
+
+**Amazon RDS PostgreSQL:**
+
+Se utilizará para almacenar la información estructurada de Odoo, como usuarios, clientes, productos, pedidos y facturas.
+
+Al mantener la base de datos en un servicio independiente de las instancias EC2, la eliminación o sustitución de un servidor de aplicación no implica perder la información almacenada en PostgreSQL.
+
+Además, se utilizará una configuración Multi-AZ para mejorar la disponibilidad de la base de datos mediante una instancia principal y otra standby en una zona de disponibilidad diferente.
+
+**Conclusión:**
+
+La utilización conjunta de Amazon EFS y Amazon RDS permite separar los archivos y la base de datos de los servidores que ejecutan Odoo.
+
+Esto garantiza que la sustitución de instancias EC2 no dependa de la conservación de sus discos locales y permite que las nuevas instancias continúen trabajando con los datos existentes.
 
 ### 4.6. Estimación de costes
 
