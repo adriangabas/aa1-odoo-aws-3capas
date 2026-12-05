@@ -21,7 +21,33 @@ El proyecto se desarrollará utilizando los servicios de AWS Academy y se docume
 
 ### 2.1. Arquitectura monolítica
 
-Pendiente de desarrollar.
+### 2.1. Arquitectura monolítica
+
+Una arquitectura monolítica es un modelo en el que los principales componentes de una aplicación se encuentran instalados y funcionan dentro de un mismo servidor. En este modelo, la aplicación, la base de datos y el almacenamiento están centralizados en una única máquina.
+
+Por ejemplo, una empresa puede utilizar Odoo para gestionar sus ventas, facturación e inventario, teniendo todos estos servicios instalados en un único servidor.
+
+**Funcionamiento:**
+
+Cuando un usuario realiza una petición desde su navegador, el servidor recibe la solicitud, ejecuta la aplicación, consulta o modifica la base de datos y devuelve el resultado. Todas estas operaciones dependen del mismo servidor.
+
+**Ventajas:**
+
+- Instalación y configuración relativamente sencillas.
+- Menor complejidad inicial.
+- Administración centralizada.
+- Menor coste inicial de infraestructura.
+
+**Inconvenientes:**
+
+- Si el servidor falla, toda la aplicación deja de estar disponible.
+- Los recursos del servidor son compartidos por todos los componentes.
+- El crecimiento de la aplicación obliga a ampliar los recursos de toda la máquina.
+- Existe un único punto de fallo, lo que reduce la disponibilidad del sistema.
+
+**Aplicación al escenario planteado:**
+
+En el escenario de esta actividad, la empresa dispone de Odoo instalado en un único servidor. Si este servidor deja de funcionar, la empresa no puede continuar realizando sus operaciones de facturación e inventario. Por este motivo, se plantea migrar la infraestructura a AWS mediante una arquitectura distribuida en tres capas y con alta disponibilidad.
 
 ### 2.2. Arquitectura de dos capas
 
