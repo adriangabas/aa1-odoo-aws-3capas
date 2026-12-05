@@ -338,6 +338,64 @@ Amazon EFS almacena los archivos y documentos de Odoo, mientras que Amazon RDS P
 
 Ambos servicios son necesarios para garantizar que los datos no dependan del disco local o del contenedor de una única instancia EC2.
 
+### 3.13. Grupos de seguridad (Security Groups)
+
+Los Security Groups son cortafuegos virtuales de AWS que permiten controlar el tráfico de red que entra y sale de los recursos de una infraestructura.
+
+En este proyecto se crearán cinco grupos de seguridad para proteger las diferentes capas y controlar las comunicaciones entre sus componentes.
+
+**1. SG-ALB**
+
+Se asociará al Application Load Balancer y permitirá recibir conexiones HTTP por el puerto 80 desde cualquier dirección IP (`0.0.0.0/0`).
+
+Esta regla es necesaria para que los usuarios puedan acceder a Odoo desde Internet.
+
+**2. SG-Bastion**
+
+Se asociará a la instancia Bastion Host y permitirá conexiones SSH por el puerto 22 únicamente desde nuestra dirección IP pública.
+
+De esta forma, se restringe el acceso administrativo al servidor.
+
+**3. SG-EC2**
+
+Se asociará a las instancias EC2 que ejecutan Odoo mediante el Launch Template.
+
+Permitirá dos conexiones de entrada:
+
+- HTTP por el puerto 80 desde `SG-ALB`, para que el balanceador pueda enviar peticiones a Odoo.
+- SSH por el puerto 22 desde `SG-Bastion`, para permitir la administración de las instancias privadas.
+
+**4. SG-EFS**
+
+Se asociará a los puntos de montaje de Amazon EFS.
+
+Permitirá conexiones NFS por el puerto 2049 únicamente desde `SG-EC2`, ya que las instancias de aplicación necesitan acceder al almacenamiento compartido.
+
+**5. SG-Postgres**
+
+Se asociará a Amazon RDS PostgreSQL.
+
+Permitirá conexiones por el puerto 5432 únicamente desde `SG-EC2`, para que los servidores Odoo puedan comunicarse con la base de datos.
+
+**Tabla resumen de reglas de entrada:**
+
+| Grupo de seguridad | Recurso | Protocolo / puerto | Origen |
+|---|---|---|---|
+| SG-ALB | ALB | HTTP 80 | 0.0.0.0/0 |
+| SG-Bastion | Bastion Host | SSH 22 | Mi IP pública |
+| SG-EC2 | Instancias Odoo | HTTP 80 | SG-ALB |
+| SG-EC2 | Instancias Odoo | SSH 22 | SG-Bastion |
+| SG-EFS | Puntos de montaje EFS | NFS 2049 | SG-EC2 |
+| SG-Postgres | RDS PostgreSQL | PostgreSQL 5432 | SG-EC2 |
+
+**Justificación del diseño de seguridad:**
+
+La configuración se basa en el principio de mínimo privilegio, permitiendo únicamente las conexiones necesarias entre los diferentes componentes.
+
+Se utilizan grupos de seguridad como origen de las reglas siempre que es posible, en lugar de utilizar rangos de direcciones IP. Esto permite encadenar los grupos de seguridad y mantener una configuración más flexible y segura.
+
+Además, las instancias EC2 y la base de datos RDS permanecen en subredes privadas y no tienen acceso público directo.
+
 ## 4. Diseño de la infraestructura
 
 ### 4.1. Diagrama de arquitectura
