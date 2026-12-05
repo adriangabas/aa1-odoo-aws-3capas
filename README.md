@@ -84,7 +84,56 @@ Un ejemplo sería utilizar una instancia Amazon EC2 para ejecutar Odoo y Amazon 
 
 ### 2.3. Arquitectura de tres capas
 
-Pendiente de desarrollar.
+Una arquitectura de tres capas divide una aplicación en tres partes independientes: presentación, aplicación y datos. Cada capa tiene una función específica y se comunica con las demás para permitir el funcionamiento del sistema.
+
+En esta actividad se utilizará esta arquitectura para desplegar Odoo 19 en AWS con alta disponibilidad.
+
+**Primera capa: presentación (pública)**
+
+Es la capa que permite a los usuarios acceder a la aplicación desde Internet. Está formada por un Internet Gateway, un Application Load Balancer (ALB), un NAT Gateway y una instancia Bastion Host.
+
+El ALB recibe las peticiones HTTP de los usuarios y las distribuye entre las instancias de Odoo que se encuentran disponibles. El NAT Gateway permite que los servidores privados inicien conexiones hacia Internet y el Bastion Host permite administrar las instancias privadas mediante SSH.
+
+**Segunda capa: aplicación (privada)**
+
+Es la encargada de ejecutar Odoo 19 y procesar las operaciones solicitadas por los usuarios. Está formada por instancias Amazon EC2 con Ubuntu y Docker, gestionadas mediante un Auto Scaling Group (ASG).
+
+Las instancias se distribuyen entre dos zonas de disponibilidad y no tienen dirección IP pública. El ASG mantiene un mínimo de dos instancias y puede ampliar o reducir su número según las necesidades de la aplicación.
+
+Además, se utiliza Amazon EFS como almacenamiento compartido para conservar los adjuntos y las sesiones de Odoo, permitiendo que todas las instancias accedan a los mismos archivos.
+
+**Tercera capa: datos (privada)**
+
+Es la encargada de almacenar la información de Odoo. Para ello se utiliza Amazon RDS for PostgreSQL con configuración Multi-AZ.
+
+RDS mantiene una instancia principal y una instancia standby en otra zona de disponibilidad. Si se produce un fallo en la instancia principal, AWS puede realizar una conmutación automática hacia la instancia standby.
+
+**Funcionamiento de la arquitectura:**
+
+1. El usuario accede a Odoo desde su navegador.
+2. El Application Load Balancer recibe la petición.
+3. El ALB la dirige a una instancia EC2 disponible que ejecuta Odoo mediante Docker.
+4. Odoo procesa la operación y se comunica con Amazon RDS cuando necesita consultar o guardar información.
+5. Los archivos adjuntos y las sesiones se almacenan en Amazon EFS, compartido por todas las instancias.
+6. Finalmente, Odoo devuelve la respuesta al usuario a través del balanceador.
+
+**Ventajas:**
+
+- Alta disponibilidad mediante la distribución de los recursos entre dos zonas de disponibilidad.
+- Escalabilidad automática de los servidores de aplicación.
+- Mayor seguridad al mantener las capas de aplicación y datos en subredes privadas.
+- Persistencia de los datos mediante Amazon EFS y Amazon RDS.
+- Mayor tolerancia a fallos gracias al Auto Scaling Group y a RDS Multi-AZ.
+- Separación de responsabilidades entre las diferentes capas.
+
+**Inconvenientes:**
+
+- Mayor complejidad de configuración y administración.
+- Mayor número de servicios que requieren supervisión.
+- Coste de infraestructura superior al de una arquitectura monolítica.
+- Necesidad de configurar correctamente las comunicaciones y los permisos entre las diferentes capas.
+
+Esta arquitectura permite solucionar el problema planteado en el escenario de la actividad, evitando depender de un único servidor y proporcionando una infraestructura preparada para soportar fallos y aumentos de carga.
 
 ### 2.4. Comparación de arquitecturas
 
