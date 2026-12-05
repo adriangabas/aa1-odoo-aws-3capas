@@ -166,7 +166,38 @@ De esta manera, se consigue una infraestructura más preparada para soportar fal
 
 ## 3. Componentes de AWS
 
-Pendiente de desarrollar.
+### 3.1. VPC, zonas de disponibilidad y subredes
+
+**VPC (Virtual Private Cloud)**
+
+Una VPC es una red virtual privada dentro de AWS que permite desplegar y organizar los recursos de una infraestructura cloud.
+
+En este proyecto se utilizará una VPC denominada `odoo-vpc`, con el rango de direcciones IP `10.100.0.0/16`. Dentro de ella se crearán las subredes necesarias para separar los recursos según su función.
+
+**Zonas de disponibilidad (Availability Zones)**
+
+Son ubicaciones físicas independientes dentro de una región de AWS. Permiten distribuir los recursos entre diferentes zonas para mejorar la disponibilidad de la infraestructura.
+
+En este proyecto se utilizarán dos zonas de disponibilidad, AZ A y AZ B, distribuyendo los recursos entre ambas para evitar depender de una única zona.
+
+**Subredes (Subnets)**
+
+Son divisiones de una VPC que permiten organizar los recursos y controlar su conectividad mediante las tablas de rutas.
+
+Se crearán seis subredes, tres en cada zona de disponibilidad:
+
+| Subred | CIDR | Zona | Tipo |
+|---|---|---|---|
+| odoo-public-a | 10.100.1.0/24 | AZ A | Pública |
+| odoo-public-b | 10.100.2.0/24 | AZ B | Pública |
+| odoo-app-a | 10.100.3.0/24 | AZ A | Privada de aplicación |
+| odoo-app-b | 10.100.4.0/24 | AZ B | Privada de aplicación |
+| odoo-data-a | 10.100.5.0/24 | AZ A | Privada de datos |
+| odoo-data-b | 10.100.6.0/24 | AZ B | Privada de datos |
+
+Las subredes públicas alojarán los recursos de acceso y conectividad con Internet. Las subredes privadas de aplicación contendrán las instancias EC2 que ejecutan Odoo y las subredes privadas de datos estarán destinadas a la base de datos RDS.
+
+Esta distribución permite separar las diferentes capas de la infraestructura y mejorar su seguridad y disponibilidad.
 
 ## 4. Diseño de la infraestructura
 
