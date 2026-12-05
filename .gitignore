@@ -1,0 +1,19 @@
+
+# Credenciales y archivos sensibles
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.ppk
+credentials
+.aws/
+
+# Archivos temporales
+*.log
+*.tmp
+*.bak
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
