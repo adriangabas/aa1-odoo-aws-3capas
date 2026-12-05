@@ -137,7 +137,32 @@ Esta arquitectura permite solucionar el problema planteado en el escenario de la
 
 ### 2.4. Comparación de arquitecturas
 
-Pendiente de desarrollar.
+Las tres arquitecturas presentan diferencias importantes en cuanto a organización, escalabilidad, disponibilidad, seguridad y complejidad.
+
+| Característica | Monolítica | Dos capas | Tres capas |
+|---|---|---|---|
+| Organización | Todos los componentes en un servidor | Aplicación y base de datos separadas | Presentación, aplicación y datos separadas |
+| Escalabilidad | Limitada | Permite ampliar las capas por separado | Mayor flexibilidad para escalar los componentes |
+| Seguridad | Menor aislamiento | Mejor separación de los datos | Mayor segmentación de la infraestructura |
+| Disponibilidad | Depende de un único servidor | Depende de la configuración de redundancia | Permite implementar alta disponibilidad |
+| Complejidad | Baja | Media | Alta |
+| Coste de infraestructura | Generalmente menor | Intermedio | Generalmente superior |
+
+**Valoración de las arquitecturas:**
+
+La arquitectura monolítica es sencilla de instalar y administrar, pero presenta limitaciones cuando la aplicación crece y existe una dependencia de un único servidor.
+
+La arquitectura de dos capas mejora la organización al separar la aplicación de la base de datos. Esto facilita su mantenimiento y permite gestionar los recursos de ambas partes de forma independiente. Sin embargo, si solamente existe una instancia de aplicación, sigue habiendo un punto único de fallo.
+
+La arquitectura de tres capas ofrece una mayor separación de responsabilidades y permite incorporar mecanismos de alta disponibilidad y escalabilidad. Su principal inconveniente es que requiere una configuración y administración más complejas, además de una mayor inversión en infraestructura.
+
+**Arquitectura elegida para el proyecto:**
+
+Para el despliegue de Odoo 19 en AWS se ha elegido una arquitectura de tres capas porque es la que mejor se adapta a las necesidades de la empresa planteada en el escenario.
+
+Esta solución permite distribuir las instancias de aplicación entre dos zonas de disponibilidad, utilizar un Application Load Balancer para repartir las peticiones, gestionar las instancias mediante Auto Scaling Group y mantener la base de datos mediante Amazon RDS PostgreSQL en configuración Multi-AZ.
+
+De esta manera, se consigue una infraestructura más preparada para soportar fallos, mantener el servicio disponible y adaptarse a los cambios de carga.
 
 ## 3. Componentes de AWS
 
