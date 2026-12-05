@@ -49,7 +49,38 @@ En el escenario de esta actividad, la empresa dispone de Odoo instalado en un ú
 
 ### 2.2. Arquitectura de dos capas
 
-Pendiente de desarrollar.
+Una arquitectura de dos capas divide una aplicación en dos partes principales: la capa de aplicación y la capa de datos. Cada una puede ejecutarse en un servidor o servicio independiente.
+
+**Primera capa: aplicación**
+
+Contiene el servidor donde se ejecuta Odoo. Es el encargado de recibir las peticiones de los usuarios, procesar las operaciones y comunicarse con la base de datos.
+
+**Segunda capa: datos**
+
+Contiene la base de datos, que almacena la información de la aplicación. En este proyecto se utilizaría PostgreSQL mediante Amazon RDS.
+
+**Funcionamiento:**
+
+Cuando un usuario accede a Odoo, el servidor de aplicación recibe su petición y realiza las consultas necesarias a la base de datos. PostgreSQL devuelve la información solicitada y Odoo procesa el resultado antes de mostrarlo al usuario.
+
+**Ventajas:**
+
+- Separa la aplicación de la base de datos.
+- Permite administrar los recursos de cada capa de forma independiente.
+- Facilita el mantenimiento y la organización de la infraestructura.
+- Permite ampliar los recursos de la base de datos sin tener que modificar necesariamente el servidor de aplicación.
+
+**Inconvenientes:**
+
+- Requiere configurar correctamente la comunicación entre los servidores.
+- La aplicación sigue dependiendo de sus servidores de aplicación.
+- Si falla la única instancia que ejecuta Odoo, los usuarios pierden el acceso.
+- La separación de componentes no garantiza por sí sola la alta disponibilidad.
+
+**Aplicación a AWS:**
+
+Un ejemplo sería utilizar una instancia Amazon EC2 para ejecutar Odoo y Amazon RDS para alojar PostgreSQL. Ambos servicios estarían separados y se comunicarían mediante la red privada de AWS.
+
 
 ### 2.3. Arquitectura de tres capas
 
