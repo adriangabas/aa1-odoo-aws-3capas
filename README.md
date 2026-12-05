@@ -404,7 +404,74 @@ Pendiente de desarrollar.
 
 ### 4.2. Plan de direccionamiento IP
 
-Pendiente de desarrollar.
+La infraestructura se desplegará dentro de una VPC denominada `odoo-vpc`, con el rango de direcciones IP `10.100.0.0/16`.
+
+La red estará distribuida entre dos zonas de disponibilidad, AZ A y AZ B, con un total de seis subredes. Cada subred tendrá un rango CIDR `/24` y estará destinada a una función específica.
+
+**Distribución de subredes:**
+
+| Nombre | CIDR | Zona de disponibilidad | Tipo | Recursos |
+|---|---|---|---|---|
+| odoo-public-a | 10.100.1.0/24 | AZ A | Pública | ALB, NAT Gateway y Bastion Host |
+| odoo-public-b | 10.100.2.0/24 | AZ B | Pública | ALB |
+| odoo-app-a | 10.100.3.0/24 | AZ A | Privada | Instancias EC2 de Odoo y montaje EFS |
+| odoo-app-b | 10.100.4.0/24 | AZ B | Privada | Instancias EC2 de Odoo y montaje EFS |
+| odoo-data-a | 10.100.5.0/24 | AZ A | Privada de datos | RDS principal |
+| odoo-data-b | 10.100.6.0/24 | AZ B | Privada de datos | RDS standby |
+
+Esta distribución permite separar los recursos según su función y mantenerlos repartidos entre dos zonas de disponibilidad.
+
+Las subredes públicas alojarán los componentes que necesitan conectividad con Internet. Las subredes privadas de aplicación contendrán los servidores que ejecutan Odoo y las subredes de datos estarán reservadas para la base de datos.
+
+### 4.3. Tablas de rutas
+
+Las tablas de rutas permiten determinar hacia dónde se dirige el tráfico de red que sale de las subredes.
+
+En esta infraestructura se utilizarán tres tablas de rutas diferentes, para separar la conectividad de las subredes públicas, las privadas de aplicación y las privadas de datos.
+
+**1. Tabla de rutas pública (RT-PUBLIC)**
+
+Estará asociada a las subredes `odoo-public-a` y `odoo-public-b`.
+
+| Destino | Objetivo |
+|---|---|
+| 10.100.0.0/16 | Local |
+| 0.0.0.0/0 | Internet Gateway |
+
+Esta tabla permite que los recursos de las subredes públicas se comuniquen con otros recursos de la VPC y puedan enviar tráfico hacia Internet a través del Internet Gateway.
+
+**2. Tabla de rutas de aplicación (RT-APP)**
+
+Estará asociada a las subredes `odoo-app-a` y `odoo-app-b`.
+
+| Destino | Objetivo |
+|---|---|
+| 10.100.0.0/16 | Local |
+| 0.0.0.0/0 | NAT Gateway |
+
+Esta tabla permite que las instancias EC2 privadas puedan iniciar conexiones hacia Internet a través del NAT Gateway, por ejemplo, para instalar paquetes, descargar Docker y obtener la imagen de Odoo 19.
+
+**3. Tabla de rutas de datos (RT-DATA)**
+
+Estará asociada a las subredes `odoo-data-a` y `odoo-data-b`.
+
+| Destino | Objetivo |
+|---|---|
+| 10.100.0.0/16 | Local |
+
+Esta tabla no tendrá ninguna ruta hacia Internet. Su finalidad es mantener las subredes de datos aisladas de la conectividad directa con Internet.
+
+**Resumen de las tablas de rutas:**
+
+| Tabla | Subredes asociadas | Salida predeterminada |
+|---|---|---|
+| RT-PUBLIC | Pública A y B | Internet Gateway |
+| RT-APP | Aplicación A y B | NAT Gateway |
+| RT-DATA | Datos A y B | Sin salida a Internet |
+
+Las tres tablas mantienen la ruta local de la VPC, que permite la comunicación interna entre sus subredes.
+
+Esta organización permite controlar la conectividad de cada capa y reducir la exposición de los recursos privados.
 
 ### 4.3. Tablas de rutas
 
