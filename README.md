@@ -511,7 +511,25 @@ Esto garantiza que la sustitución de instancias EC2 no dependa de la conservaci
 
 ### 4.6. Estimación de costes
 
-Pendiente de desarrollar.
+Se ha realizado una estimación de costes mediante AWS Pricing Calculator,
+utilizando la región US East (N. Virginia).
+
+| Servicio | Coste mensual |
+|---|---:|
+| Amazon EC2 | 124,67 USD |
+| Amazon RDS PostgreSQL | 362,30 USD |
+| Amazon EFS | 6,00 USD |
+| Amazon VPC | 98,59 USD |
+| Elastic Load Balancing | 16,49 USD |
+| Amazon CloudWatch | 0,00 USD |
+| **TOTAL** | **608,05 USD** |
+
+- Coste mensual estimado: 608,05 USD.
+- Coste anual estimado: 7.296,60 USD.
+- Coste inicial: 0 USD.
+
+Esta estimación es orientativa y puede variar según el uso real
+de los servicios y el tráfico de la infraestructura.
 
 ## 5. Desarrollo de la actividad
 
