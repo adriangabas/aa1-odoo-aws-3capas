@@ -198,6 +198,37 @@ Se crearán seis subredes, tres en cada zona de disponibilidad:
 Las subredes públicas alojarán los recursos de acceso y conectividad con Internet. Las subredes privadas de aplicación contendrán las instancias EC2 que ejecutan Odoo y las subredes privadas de datos estarán destinadas a la base de datos RDS.
 
 Esta distribución permite separar las diferentes capas de la infraestructura y mejorar su seguridad y disponibilidad.
+### 3.2. Internet Gateway (IGW)
+
+El Internet Gateway es un componente de AWS que permite la comunicación entre una VPC e Internet.
+
+En este proyecto se asociará un Internet Gateway a la VPC `odoo-vpc`. Se utilizará para proporcionar conectividad a los recursos ubicados en las subredes públicas, siempre que tengan configuradas las rutas y los permisos necesarios.
+
+Por ejemplo, permitirá que el Application Load Balancer reciba peticiones de los usuarios desde Internet y que el Bastion Host pueda recibir conexiones SSH desde nuestra dirección IP pública.
+
+### 3.3. NAT Gateway
+
+El NAT Gateway permite que los recursos ubicados en subredes privadas inicien conexiones hacia Internet sin estar expuestos directamente a conexiones entrantes iniciadas desde Internet.
+
+En esta infraestructura se utilizará para proporcionar salida a Internet a las instancias EC2 privadas que ejecutan Odoo.
+
+Esta conectividad es necesaria durante la instalación para descargar paquetes, instalar Docker y obtener la imagen de Odoo 19.
+
+Se creará un único NAT Gateway en la subred pública de la AZ A, asociado a una dirección IP elástica, tal como indica el enunciado.
+
+Una limitación de esta configuración es que, si falla la zona de disponibilidad donde se encuentra el NAT Gateway, las instancias privadas que dependan de él pueden perder su salida a Internet.
+
+### 3.4. Bastion Host
+
+El Bastion Host es una instancia que actúa como punto de acceso intermedio para administrar servidores ubicados en subredes privadas mediante SSH.
+
+En este proyecto se creará una instancia Amazon EC2, por ejemplo, de tipo `t3.micro` con Amazon Linux 2023, ubicada en la subred pública de la AZ A.
+
+Desde nuestro ordenador nos conectaremos al Bastion Host mediante SSH y, posteriormente, accederemos desde él a las instancias privadas de Odoo.
+
+Para proteger el acceso, el grupo de seguridad del Bastion Host permitirá conexiones SSH por el puerto 22 únicamente desde nuestra dirección IP pública.
+
+De esta forma, podremos administrar las instancias privadas sin necesidad de asignarles direcciones IP públicas.
 
 ## 4. Diseño de la infraestructura
 
