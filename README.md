@@ -21,8 +21,6 @@ El proyecto se desarrollará utilizando los servicios de AWS Academy y se docume
 
 ### 2.1. Arquitectura monolítica
 
-### 2.1. Arquitectura monolítica
-
 Una arquitectura monolítica es un modelo en el que los principales componentes de una aplicación se encuentran instalados y funcionan dentro de un mismo servidor. En este modelo, la aplicación, la base de datos y el almacenamiento están centralizados en una única máquina.
 
 Por ejemplo, una empresa puede utilizar Odoo para gestionar sus ventas, facturación e inventario, teniendo todos estos servicios instalados en un único servidor.
