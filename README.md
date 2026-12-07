@@ -535,19 +535,72 @@ de los servicios y el tráfico de la infraestructura.
 
 ### Fase 1. Análisis, diseño y documentación
 
-Pendiente de desarrollar.
+En esta primera fase se analizó el proyecto y se definió la arquitectura necesaria para desplegar Odoo en AWS con alta disponibilidad.
+
+Se realizaron las siguientes tareas:
+
+- Análisis de los requisitos del proyecto.
+- Diseño de una arquitectura de dos capas (aplicación y datos).
+- Selección de los servicios de AWS necesarios.
+- Definición de la región de despliegue (us-east-1).
+- Planificación de la VPC y del direccionamiento IP.
+- Elaboración del diagrama de arquitectura.
+- Estimación de costes mediante AWS Pricing Calculator.
+- Organización del repositorio de GitHub y de la documentación.
 
 ### Fase 2. Capa de red y seguridad
 
-Pendiente de desarrollar.
+En esta fase se construyó la infraestructura de red sobre la que se desplegaría la aplicación.
+
+Se realizaron las siguientes tareas:
+
+- Creación de la VPC con direccionamiento 10.100.0.0/16.
+- Configuración de DNS Hostnames y DNS Resolution.
+- Creación de dos subredes públicas en diferentes zonas de disponibilidad.
+- Creación de dos subredes privadas para la aplicación.
+- Creación de dos subredes privadas para la capa de datos.
+- Configuración del Internet Gateway.
+- Creación del NAT Gateway y asignación de una Elastic IP.
+- Creación y asociación de las tablas de rutas pública, de aplicación y de datos.
+- Creación y configuración de los Security Groups para ALB, aplicación, Bastion Host, EFS y RDS.
+- Configuración del acceso SSH mediante un Bastion Host.
 
 ### Fase 3. Capa de datos y primera instancia de Odoo
 
-Pendiente de desarrollar.
+En esta fase se configuraron los servicios de almacenamiento y base de datos, además de desplegar la primera instancia de Odoo.
 
-### Fase 4. Presentación, Auto Scaling y pruebas de alta disponibilidad
+Se realizaron las siguientes tareas:
 
-Pendiente de desarrollar.
+- Creación de un sistema de archivos EFS.
+- Configuración de los puntos de montaje de EFS en las dos zonas de disponibilidad.
+- Creación de una instancia de base de datos RDS PostgreSQL.
+- Creación del DB Subnet Group utilizando las subredes privadas de datos.
+- Configuración de los permisos de acceso a la base de datos.
+- Preparación de la instancia EC2 para ejecutar Odoo.
+- Configuración de Docker y despliegue de Odoo mediante contenedores.
+- Configuración de la conexión con PostgreSQL y del almacenamiento persistente.
+- Comprobación de los registros de inicialización mediante cloud-init.
+- Verificación del funcionamiento de Odoo mediante su dirección IP privada.
+- Realización de una prueba de persistencia de datos.
+
+### Fase 4. Balanceador, Auto Scaling y pruebas de alta disponibilidad
+
+En esta última fase se configuraron los mecanismos necesarios para distribuir el tráfico y mantener la disponibilidad de Odoo ante posibles fallos o aumentos de demanda.
+
+Se realizaron las siguientes tareas:
+
+- Creación de un Application Load Balancer (ALB).
+- Configuración del Target Group y de las comprobaciones de estado (Health Checks).
+- Creación de una Launch Template para desplegar las instancias EC2.
+- Creación y configuración del Auto Scaling Group.
+- Despliegue inicial de dos instancias EC2 en diferentes zonas de disponibilidad.
+- Configuración de la capacidad deseada, mínima y máxima del grupo.
+- Comprobación del estado saludable de las instancias registradas en el Target Group.
+- Acceso a Odoo mediante el DNS público del balanceador.
+- Realización de pruebas de funcionamiento, recuperación y escalado.
+- Comprobación de que Odoo continúa funcionando cuando una instancia deja de estar disponible.
+- Verificación del escalado de dos a tres instancias y posterior reducción.
+- Comprobación de las restricciones de acceso público a las instancias y a la base de datos.
 
 ## 6. Evidencias
 
