@@ -551,7 +551,64 @@ Pendiente de desarrollar.
 
 ## 6. Evidencias
 
-Se incorporarán las capturas de pantalla correspondientes a cada fase del proyecto.
+Las evidencias del proyecto se encuentran organizadas en carpetas según las diferentes fases de desarrollo. Se incluyen capturas de la configuración de la infraestructura, los servicios desplegados y las pruebas realizadas para comprobar su funcionamiento y disponibilidad.
+
+### Fase 2. Capa de red y seguridad
+
+| Evidencia | Captura |
+|---|---|
+| Configuración de la VPC | [odoo-vpc.png](evidencias/fase2/odoo-vpc.png) |
+| Tabla de rutas pública | [enrutamiento-public.png](evidencias/fase2/enrutamiento-public.png) |
+| Tabla de rutas de aplicación | [enrutamiento-app.png](evidencias/fase2/enrutamiento-app.png) |
+| Tabla de rutas de datos | [enrutamiento-data.png](evidencias/fase2/enrutamiento-data.png) |
+| Security Group del ALB | [odoo-alb-sg.png](evidencias/fase2/odoo-alb-sg.png) |
+| Security Group de aplicación | [odoo-app-sg.png](evidencias/fase2/odoo-app-sg.png) |
+| IP pública del Bastion Host | [odoo-bastion-ip-publica.png](evidencias/fase2/odoo-bastion-ip-publica.png) |
+| Security Group del Bastion Host | [odoo-bastion-sg.png](evidencias/fase2/odoo-bastion-sg.png) |
+| Security Group de EFS | [odoo-efs-sg.png](evidencias/fase2/odoo-efs-sg.png) |
+| Security Group de RDS | [odoo-rds-sg.png](evidencias/fase2/odoo-rds-sg.png) |
+| Conexión SSH al Bastion Host | [conexion-ssh-bastion.png](evidencias/fase2/conexion-ssh-bastion.png) |
+| Reglas del Security Group de aplicación | [reglas de odoo-app-sg.png](evidencias/fase2/reglas%20de%20odoo-app-sg.png) |
+
+### Fase 3. Capa de datos y primera instancia de Odoo
+
+| Evidencia | Captura |
+|---|---|
+| Puntos de montaje de EFS en las dos AZ | [efs-puntos-montaje-dos-az.png](evidencias/fase3/efs-puntos-montaje-dos-az.png) |
+| Logs de Docker | [docker-logs.png](evidencias/fase3/docker-logs.png) |
+| Contenedores Docker en ejecución | [docker-ps.png](evidencias/fase3/docker-ps.png) |
+| Finalización de cloud-init sin errores | [cloud-init-sin-errores.png](evidencias/fase3/cloud-init-sin-errores.png) |
+| Inicialización de Odoo con IP privada | [odoo-init-ip-privada.png](evidencias/fase3/odoo-init-ip-privada.png) |
+| DB Subnet Group de RDS | [odoo-db-subnet-group.png](evidencias/fase3/odoo-db-subnet-group.png) |
+| Prueba 1: persistencia de datos | [prueba1-persistencia.png](evidencias/fase3/prueba1-persistencia.png) |
+
+### Fase 4. Balanceador, Auto Scaling y pruebas de alta disponibilidad
+
+| Evidencia | Captura |
+|---|---|
+| Target Group con destinos saludables en las dos AZ | [target-group-healthy-dos-az.png](evidencias/fase4/target-group-healthy-dos-az.png) |
+| Balanceador de carga | [balanceador-carga.png](evidencias/fase4/balanceador-carga.png) |
+| Creación del Auto Scaling Group | [creacion-autoscaling-group.png](evidencias/fase4/creacion-autoscaling-group.png) |
+| Odoo independiente de la primera instancia | [odoo-independiente-primera-instancia.png](evidencias/fase4/odoo-independiente-primera-instancia.png) |
+| Durante la recuperación | [durante-recuperacion.png](evidencias/fase4/durante-recuperacion.png) |
+| Grupos de destino | [grupos-destino.png](evidencias/fase4/grupos-destino.png) |
+| Prueba 2: actividad del ASG | [prueba2-actividad-asg.png](evidencias/fase4/prueba2-actividad-asg.png) |
+| Prueba 2: Odoo sigue funcionando | [prueba2-odoo-sigue.png](evidencias/fase4/prueba2-odoo-sigue.png) |
+| Prueba 2: instancia recuperada | [prueba2-recuperada.png](evidencias/fase4/prueba2-recuperada.png) |
+| Prueba 3: tres destinos saludables | [prueba3-04-tg-3-healthy.png](evidencias/fase4/prueba3-04-tg-3-healthy.png) |
+| Prueba 3: vuelta a dos instancias | [prueba3-05-vuelta-a-2.png](evidencias/fase4/prueba3-05-vuelta-a-2.png) |
+| Prueba 3: actividad | [prueba3-actividad.png](evidencias/fase4/prueba3-actividad.png) |
+| Prueba 3: escalado a tres instancias | [prueba3-escalado-3-instancias.png](evidencias/fase4/prueba3-escalado-3-instancias.png) |
+| Prueba 4: estado inicial | [prueba4-01-antes-1b.png](evidencias/fase4/prueba4-01-antes-1b.png) |
+| Prueba 4: reiniciando | [prueba4-03-reiniciando.png](evidencias/fase4/prueba4-03-reiniciando.png) |
+| Prueba 4: después de la recuperación | [prueba4-04-despues-1a.png](evidencias/fase4/prueba4-04-despues-1a.png) |
+| Prueba 4: eventos | [prueba4-05-eventos.png](evidencias/fase4/prueba4-05-eventos.png) |
+| Prueba 4: Odoo funciona | [prueba4-odoo-funciona.png](evidencias/fase4/prueba4-odoo-funciona.png) |
+| Prueba 5: instancia sin IP pública | [prueba5-01-sin-ip-publica.png](evidencias/fase4/prueba5-01-sin-ip-publica.png) |
+| Prueba 5: RDS sin acceso público | [prueba5-02-rds-no-publica.png](evidencias/fase4/prueba5-02-rds-no-publica.png) |
+| Prueba 5: conexión bloqueada | [prueba5-03-curl-bloqueado.png](evidencias/fase4/prueba5-03-curl-bloqueado.png) |
+| Prueba 5: Security Group de aplicación | [prueba5-04-sg-app.png](evidencias/fase4/prueba5-04-sg-app.png) |
+| Prueba 5: Security Group de RDS | [prueba5-05-sg-rds.png](evidencias/fase4/prueba5-05-sg-rds.png) |
 
 ## 7. Conclusiones
 
