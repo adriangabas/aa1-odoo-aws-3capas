@@ -665,7 +665,17 @@ Las evidencias del proyecto se encuentran organizadas en carpetas según las dif
 
 ## 7. Conclusiones
 
-Pendiente de desarrollar.
+El desarrollo de este proyecto ha permitido desplegar una infraestructura en Amazon Web Services (AWS) para alojar Odoo 19 mediante una arquitectura de dos capas, separando la aplicación de la base de datos.
+
+Durante el desarrollo se han utilizado diferentes servicios de AWS, como VPC, EC2, EFS, RDS, Application Load Balancer y Auto Scaling, aprendiendo a configurar y conectar los distintos componentes de una infraestructura cloud.
+
+Uno de los aspectos más importantes ha sido la implementación de mecanismos de alta disponibilidad. La distribución de las instancias EC2 en dos zonas de disponibilidad, junto con el balanceador de carga y el grupo de Auto Scaling, permite mantener el servicio operativo ante determinados fallos y adaptar la capacidad de la infraestructura según las necesidades.
+
+También se han realizado diferentes pruebas para comprobar el funcionamiento de la aplicación, la persistencia de los datos, la recuperación de instancias, el escalado y las restricciones de acceso a los recursos privados.
+
+Por último, se ha documentado el proceso mediante capturas de pantalla, diagramas y estimaciones de costes, organizando las evidencias en un repositorio de GitHub.
+
+En conclusión, el proyecto ha permitido poner en práctica los conocimientos adquiridos sobre servicios cloud, redes, seguridad, almacenamiento, bases de datos y alta disponibilidad, comprendiendo cómo diseñar y desplegar una infraestructura preparada para ofrecer un servicio fiable y escalable.
 
 ## 8. Referencias y documentación
 
