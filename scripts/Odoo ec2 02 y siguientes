@@ -5,12 +5,12 @@
 set -euo pipefail
 
 # ====== CAMBIAR EN AMBOS USER-DATA: LOS MISMOS VALORES ======
-DB_HOST="odoo-db.cz2qaw8q4prz.us-east-1.rds.amazonaws.com"
+DB_HOST="<CAMBIAR>"
 DB_PORT="5432"
 DB_NAME="odoo"
 DB_USER="odoo"
 DB_PASSWORD="CAMBIAR_PASSWORD_RDS"
-EFS_DNS="fs-08d1fd185d69b610a.efs.us-east-1.amazonaws.com"
+EFS_DNS="<CAMBIAR>"
 ODOO_VERSION="19.0"
 # ==========================================================
 EFS_MOUNT="/mnt/odoo-efs"
