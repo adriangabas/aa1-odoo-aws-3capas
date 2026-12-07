@@ -473,15 +473,8 @@ Las tres tablas mantienen la ruta local de la VPC, que permite la comunicación 
 
 Esta organización permite controlar la conectividad de cada capa y reducir la exposición de los recursos privados.
 
-### 4.3. Tablas de rutas
 
-Pendiente de desarrollar.
-
-### 4.4. Grupos de seguridad
-
-Pendiente de desarrollar.
-
-### 4.5. Persistencia de datos: Amazon EFS y Amazon RDS
+### 4.4. Persistencia de datos: Amazon EFS y Amazon RDS
 
 En esta arquitectura es fundamental separar los datos de las instancias EC2 que ejecutan Odoo. No sería adecuado almacenar toda la información únicamente dentro de los contenedores Docker o en los discos locales de los servidores.
 
@@ -509,7 +502,7 @@ La utilización conjunta de Amazon EFS y Amazon RDS permite separar los archivos
 
 Esto garantiza que la sustitución de instancias EC2 no dependa de la conservación de sus discos locales y permite que las nuevas instancias continúen trabajando con los datos existentes.
 
-### 4.6. Estimación de costes
+### 4.5. Estimación de costes
 
 Se ha realizado una estimación de costes mediante AWS Pricing Calculator,
 utilizando la región US East (N. Virginia).
@@ -540,7 +533,7 @@ En esta primera fase se analizó el proyecto y se definió la arquitectura neces
 Se realizaron las siguientes tareas:
 
 - Análisis de los requisitos del proyecto.
-- Diseño de una arquitectura de dos capas (aplicación y datos).
+- Diseño de una arquitectura de tres capas.
 - Selección de los servicios de AWS necesarios.
 - Definición de la región de despliegue (us-east-1).
 - Planificación de la VPC y del direccionamiento IP.
@@ -665,7 +658,7 @@ Las evidencias del proyecto se encuentran organizadas en carpetas según las dif
 
 ## 7. Conclusiones
 
-El desarrollo de este proyecto ha permitido desplegar una infraestructura en Amazon Web Services (AWS) para alojar Odoo 19 mediante una arquitectura de dos capas, separando la aplicación de la base de datos.
+El desarrollo de este proyecto ha permitido desplegar una infraestructura en Amazon Web Services (AWS) para alojar Odoo 19 mediante una arquitectura de tres capas, separando la aplicación de la base de datos.
 
 Durante el desarrollo se han utilizado diferentes servicios de AWS, como VPC, EC2, EFS, RDS, Application Load Balancer y Auto Scaling, aprendiendo a configurar y conectar los distintos componentes de una infraestructura cloud.
 
