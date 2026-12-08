@@ -400,7 +400,7 @@ Además, las instancias EC2 y la base de datos RDS permanecen en subredes privad
 
 ### 4.1. Diagrama de arquitectura
 
-![Diagrama de arquitectura AWS - Odoo 19](diagrama/arquitectura-odoo-aws.png)
+![Diagrama de arquitectura AWS - Odoo 19](diagrama/Arquitectura_AWS_Odoo_19.drawio.png)
 
 **Descripción de la arquitectura:**
 
