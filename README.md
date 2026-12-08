@@ -400,7 +400,15 @@ Además, las instancias EC2 y la base de datos RDS permanecen en subredes privad
 
 ### 4.1. Diagrama de arquitectura
 
-Pendiente de desarrollar.
+![Diagrama de arquitectura AWS - Odoo 19](diagrama/arquitectura-odoo-aws.png)
+
+**Descripción de la arquitectura:**
+
+El diagrama representa la infraestructura desplegada en AWS para alojar Odoo 19 mediante una arquitectura de tres capas con alta disponibilidad.
+
+La infraestructura se distribuye en dos zonas de disponibilidad (us-east-1a y us-east-1b), dentro de una VPC propia, separando los recursos públicos, la capa de aplicación y la capa de datos.
+
+Se incluyen los servicios de conectividad, balanceo de carga, escalado automático, almacenamiento compartido y base de datos con replicación Multi-AZ.
 
 ### 4.2. Plan de direccionamiento IP
 
